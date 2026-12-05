@@ -44,7 +44,20 @@ Soil texture and surface soil moisture govern water retention, drainage and irri
 
 The ensemble was most accurate on unseen dates (0.642), and fusing predictions across dates added 1.3–1.8 points of accuracy.
 
-**Soil moisture:** on unseen places, SVR and Gradient Boosting reached R² = 0.920 (date-mean baseline: 0.882). With place and date both unseen, Gradient Boosting (0.696) and Ridge (0.682) held up, while the CNNs fell below 0.21.
+**Soil moisture** (cell-level R²)
+
+| Model | Unseen place | Unseen place + date |
+|---|---|---|
+| Date-mean baseline | 0.882 | – |
+| Ridge | 0.881 | 0.682 |
+| SVR | 0.920 | 0.378 |
+| Random Forest | 0.911 | 0.681 |
+| **Gradient Boosting** | **0.920** | **0.696** |
+| 1D CNN | 0.794 | 0.565 |
+| 2D CNN | 0.901 | 0.200 |
+| Dual-branch CNN | 0.884 | 0.165 |
+
+On unseen dates alone, Ridge was best (0.772), while SVR dropped to 0.524.
 
 ## Repository contents
 
